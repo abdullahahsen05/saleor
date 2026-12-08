@@ -441,7 +441,6 @@ def validate_voucher(
     channel: Channel,
     customer: Optional["User"],
 ) -> None:
-    voucher.validate_min_spent(total_price, channel)
     voucher.validate_min_checkout_items_quantity(quantity)
     if voucher.apply_once_per_customer:
         voucher.validate_once_per_customer(customer_email)
