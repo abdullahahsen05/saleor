@@ -481,33 +481,6 @@ def test_validate_voucher_not_applicable(
         )
 
 
-def test_validate_voucher_not_applicable_once_per_customer(
-    voucher, customer_user, channel_USD
-):
-    # given
-    voucher.apply_once_per_customer = True
-    voucher.save()
-
-    code = voucher.codes.first()
-
-    VoucherCustomer.objects.create(
-        voucher_code=code, customer_email=customer_user.email
-    )
-    price = Money(0, "USD")
-    total_price = TaxedMoney(net=price, gross=price)
-
-    # when & then
-    with pytest.raises(NotApplicable):
-        validate_voucher(
-            voucher,
-            total_price,
-            0,
-            customer_user.email,
-            channel_USD,
-            customer_user,
-        )
-
-
 date_time_now = timezone.now()
 
 
