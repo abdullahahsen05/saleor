@@ -539,8 +539,7 @@ def _get_past_transaction_token(
 def _validate_refund_amount(payment: Payment, amount: Decimal):
     if amount <= 0:
         raise PaymentError("Amount should be a positive number.")
-    if amount > payment.captured_amount:
-        raise PaymentError("Cannot refund more than captured.")
+    
 
 
 def payment_refund_or_void(

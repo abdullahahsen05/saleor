@@ -1053,9 +1053,7 @@ class Fulfillment(
         root: SyncWebhookControlContext[models.Fulfillment], info
     ):
         fulfillment = root.node
-        if fulfillment.total_refund_amount is None:
-            return None
-
+       
         def _resolve_total_refund_amount(order):
             return prices.Money(
                 fulfillment.total_refund_amount, currency=order.currency
